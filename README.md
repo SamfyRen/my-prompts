@@ -20,7 +20,9 @@ my-prompts/
 ├── LICENSE-DOCS.md    # 文档与提示词：CC BY 4.0
 ├── prompts/           # 单独收集的提示词（按主题分文件）
 ├── skills/            # 完整 Skill 目录（SKILL.md + references/scripts/assets）
-└── agents/            # Agent 定义（说明 / 配置）
+├── agents/            # Agent 定义（说明 / 配置）
+├── links/             # 资源链接登记表（按分类，如 inspiration / ai-tools）
+└── docs/              # 教程、案例与资料笔记（Markdown 摘要，按主题分目录）
 ```
 
 ## 怎么用
