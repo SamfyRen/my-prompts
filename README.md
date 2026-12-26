@@ -21,6 +21,7 @@ my-prompts/
 ├── prompts/           # 单独收集的提示词（按主题分文件）
 ├── skills/            # 完整 Skill 目录（SKILL.md + references/scripts/assets）
 ├── agents/            # Agent 定义（说明 / 配置）
+├── articles/          # AI 技术类文章摘要卡片（一篇一个文件，见 articles/README.md）
 ├── links/             # 资源链接登记表（按分类，如 inspiration / ai-tools）
 ├── docs/              # 教程、案例与资料笔记（Markdown 摘要，按主题分目录）
 └── assets/            # 提示词效果图等小型图片（按 slug 目录编号存放）
@@ -65,6 +66,18 @@ git clone https://github.com/SamfyRen/my-prompts.git
 | [`universal-scriptroom`](skills/universal-scriptroom) | 影视剧本讨论、正文写作、小说改编、台词修改与分镜分段 | 8 |
 | [`video-craft-director`](skills/video-craft-director) | 电影级视频创作全流程导演系统：创意拆解、分镜表、跨镜头一致性协议 | 4 |
 | [`zichantu-zhizuo`](skills/zichantu-zhizuo) | 短剧写实资产图工作台：场景大全景、四视角角色卡、双视图道具板、时尚肖像 | 11 |
+
+## Agents 索引
+
+| Agent | 用途 | 平台 / 模型 | 来源 |
+|---|---|---|---|
+| — | 暂无收录，收录后自动追加 | — | — |
+
+## 文章索引
+
+| 文章 | 主题 | 来源 |
+|---|---|---|
+| — | 暂无收录，收录后自动追加 | — |
 
 ## 许可 / License
 
