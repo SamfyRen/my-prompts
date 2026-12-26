@@ -1,31 +1,21 @@
-# links/
+# links
 
-资源**链接登记表**：读后不含可复用提示词的网址，按分类记成一张表，一个分类一个文件：`links/<category>.md`。
+按主题分类整理的外部资源链接（工具、文章、案例、开源项目等），每条附一句简短说明。
 
 ## 分类
 
-| 文件 | 内容 |
-|---|---|
-| `ai-tools.md` | AI 工具、平台、模型 |
-| `open-source.md` | 开源项目、GitHub 仓库 |
-| `tutorials.md` | 教程、文章、方法论 |
-| `inspiration.md` | 案例、作品、灵感（当前已有） |
-| `media.md` | 视频、播客、影视 |
-| `other.md` | 其他 |
+| 分类 | 文件 | 内容 |
+|---|---|---|
+| 案例与灵感 | [inspiration.md](inspiration.md) | 提示词 / AI 出图案例、作品灵感（2 条） |
+| AI 工具 | `ai-tools.md` | 暂无收录 |
+| 开源项目 | `open-source.md` | 暂无收录 |
+| 教程文章 | `tutorials.md` | 暂无收录 |
+| 媒体 | `media.md` | 暂无收录 |
+| 其他 | `other.md` | 暂无收录 |
 
-## 表格格式
+## 已收录条目
 
-每个分类文件按以下列登记（最新在前）：
-
-```markdown
-| 名称 | 链接 | 说明 | 类型 | 标签 | 收录日期 |
-|---|---|---|---|---|---|
-| 标题（平台 · 作者） | 原链接 | 自写摘要 ≥1 句；若已整理为其他资料，写明并互链 | 案例 / 工具 / 教程 … | 标签1, 标签2 | YYYY-MM-DD |
-```
-
-## 约定
-
-- 新增前先实测可访问；写自写摘要，不整篇搬运原文。
-- 同一条内容若已整理为提示词卡片 / 文章卡片，说明里给相对链接（如 `[提示词卡片](../prompts/<slug>/<slug>.md)`）互链。
-- 内容含可独立复用的提示词 → 归 [prompts/](../prompts/)；值得写成结构化摘要的 AI 技术文章 → 归 [articles/](../articles/)；只是工具入口、资源导航 → 留在这里。
-- 链接失效或原链接需登录：如实标注，不猜内容。
+| 名称 | 一句话说明 | 所在分类 |
+|---|---|---|
+| [卫星图一键生成建筑场地分析图](https://www.xiaohongshu.com/discovery/item/6b2e1b14000000000d006207?source=webshare&xhsshare=pc_web&xsec_token=ABuh-Fvv7BxCENAazeBQlL5ZeGeNFLbFBxAy4K2DrnssQ=&xsec_source=pc_share) | 小红书图文：把卫星图交给 nano banana3，生成建筑场地分析展板；已整理为提示词卡片 | [inspiration.md](inspiration.md) |
+| [banana3一键生成建筑效果图](https://www.xiaohongshu.com/discovery/item/6b251238000000000401d52b?source=webshare&xhsshare=pc_web&xsec_token=ABPuHX5PxJGF0kInAjNw-S8VxbIXWn1k-qMmqz_IbYHY4=&xsec_source=pc_share) | 小红书图文：banana3 把白模 / 图纸转成写实建筑效果图；已整理为提示词卡片 | [inspiration.md](inspiration.md) |

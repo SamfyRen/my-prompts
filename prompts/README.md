@@ -1,29 +1,10 @@
-# prompts/
+# prompts
 
-单独收集的**提示词卡片**——一个提示词一个文件夹：
+单独收集的 AI 提示词卡片：图像生成、视频、写作等。一篇提示词一个文件夹，里面是提示词正文（`<slug>.md`，含提示词原文、测试平台、效果图、来源与免责声明）和对应的效果图 `image/`。
 
-```
-prompts/
-└── <slug>/
-    ├── <slug>.md      ← 提示词卡片（五段结构）
-    └── image/         ← 该提示词的效果图（01.webp、02.webp…）
-```
+## 内容索引
 
-## 卡片固定五段（H2 标题与顺序不变）
-
-1. **提示词内容** — 原文逐字放代码块，不改写、不翻译；可后附自写的「使用方式 / 要点」
-2. **测试平台** — 平台 / 模型 / 入口或工作流 / 依据（原文未注明就写「原文未注明」）
-3. **提示词效果** — 效果图放同目录 `image/`，用相对路径 `image/01.webp` 嵌入，每张配一句「输入 → 输出」说明
-4. **提示词来源声明** — 平台 / 原文标题 / 作者 / 原文链接 / 时间 / 收录说明
-5. **免责声明** — 固定文本，版权归原作者
-
-## 约定
-
-- 文件夹名与文件名相同：小写 kebab-case 英文 2–5 词（如 `banana3-architecture-rendering`）；中文标题写 front matter 的 `title`。
-- 效果图按原顺序命名 `01.webp`、`02.webp`…，单张 ≤5 MB（超出先压缩）；作者禁止转载时只放外链。
-- 来源是链接的，同时在 `links/<category>.md` 登记原链接并互链。
-- 新增一篇：建 `prompts/<slug>/`，放 `<slug>.md` 与 `image/`，并在根 [README](../README.md#prompt-索引) 的「Prompt 索引」表加一行。
-
-## 当前收录
-
-见根 [README](../README.md#prompt-索引) 的 Prompt 索引表（可点击跳转）。
+| Prompt | 用途 | 模型 / 平台 | 效果图 |
+|---|---|---|---|
+| [`banana3-architecture-rendering`](banana3-architecture-rendering/banana3-architecture-rendering.md) | banana3 一键生成建筑效果图提示词：白模 / 轴测 / 图纸 → 写实建筑效果图 | banana3（Nano Banana 3）· 建筑学长 AI 无限画布 | 5 张 |
+| [`satellite-site-analysis-diagram`](satellite-site-analysis-diagram/satellite-site-analysis-diagram.md) | 卫星图一键生成建筑场地分析图提示词：卫星图 → 黑白灰二维场地分析展板 | nano banana3 | 5 张 |
