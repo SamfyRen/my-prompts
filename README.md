@@ -22,7 +22,8 @@ my-prompts/
 ├── skills/            # 完整 Skill 目录（SKILL.md + references/scripts/assets）
 ├── agents/            # Agent 定义（说明 / 配置）
 ├── links/             # 资源链接登记表（按分类，如 inspiration / ai-tools）
-└── docs/              # 教程、案例与资料笔记（Markdown 摘要，按主题分目录）
+├── docs/              # 教程、案例与资料笔记（Markdown 摘要，按主题分目录）
+└── assets/            # 提示词效果图等小型图片（按 slug 目录编号存放）
 ```
 
 ## 怎么用
