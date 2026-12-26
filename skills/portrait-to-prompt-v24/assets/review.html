@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>人物外貌复核</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ef;color:#202a28;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1450px;margin:auto;padding:24px 3.5vw 56px}h1{font-size:clamp(23px,3vw,32px);letter-spacing:.025em;margin:0}
+p{margin:4px 0 13px;color:#55605e}button,a{color:#135951;cursor:pointer}button{padding:7px 13px;background:white;border:1px solid #c6d1ce;font:inherit;line-height:1.35;border-radius:8px;min-height:38px}
+button:hover{border-color:#187064}button[aria-pressed=true]{color:white;background:#135951;border-color:#135951}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e3914a;outline-offset:2px}
+nav,.bar,.options,header,figcaption{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+header,figcaption{justify-content:space-between}
+nav{padding:6px 0 12px;border-bottom:1px solid #d4d9d3}.options{padding-top:8px}.options button{min-width:39px;padding:6px 9px;font-variant-numeric:tabular-nums}
+strong{font-weight:630}.options strong{min-width:65px}.spacer{flex:1}
+#grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px;align-items:start;margin:8px 0}
+figure{margin:0}figcaption{padding:5px 2px;font-size:16px}figcaption a{font-size:.85em}
+canvas{width:100%;display:block;background:#e5e1da;border-radius:9px}a{text-underline-offset:4px}
+#tip{margin:10px 0 6px;color:#343b38}#legend,.small,footer{font-size:14px;color:#596761}
+#hold{touch-action:none;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}.bad{color:#ac301b;font-size:14px}
+details{border-top:1px solid #ccd5d0;margin-top:14px;padding:12px 0 1px}
+summary{color:#145951;font-weight:650;cursor:pointer}
+#report{max-width:84ch;white-space:pre-wrap;margin:12px 0;line-height:1.78}
+.scroll{overflow:auto}table{font-size:14px;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;white-space:nowrap;margin:12px 0}th,td{padding:8px 13px;border-bottom:1px solid #d4d9d3}th:first-child,td:first-child{text-align:left}
+tr.sel{background:#e2eee8}tr.ref{background:#f3e6d2}footer{margin-top:18px}
+@media(max-width:760px){main{padding:14px 12px 36px}nav{gap:5px}button{font-size:14px;padding:6px 8px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#grid:not(.all) figure:first-child:nth-last-child(3),#grid.all figure:first-child{grid-column:1/-1;width:calc(50% - 4px);justify-self:center}body{font-size:15px}.options{gap:4px}.options strong{min-width:52px}.options button{min-width:32px;padding:6px 8px}figcaption{font-size:14px}}
+@media(min-width:761px){#grid.all{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{button,.options,nav{display:none}figure{break-inside:avoid}main{padding:0}a{display:none}}
+</style></head><body>
+<main>
+<header><h1 id="title"></h1><span id="total" class="small"></span></header>
+<p>按两眼内外眼角中点的间距统一尺寸，校平头部倾斜。侧看的瞳孔不参与对齐。</p>
+<nav id="modes" aria-label="局部放大">
+<span class="spacer" id="space"></span><button id="outlines" aria-pressed="false">轮廓标记</button><button id="hold" aria-pressed="false">按住看原照</button><button id="all" aria-pressed="false">展开全部</button>
+</nav>
+<div id="pick"></div>
+<div id="tip"></div><div id="grid"></div>
+<p id="legend" hidden>浅黄色虚线为原照，青色为当前图的自动定位。下睑线只标出眼裂边缘，鼻部两点只表示宽度的近似位置。请关闭标记再看卧蚕、鼻翼沟和真实外缘。</p>
+<details id="analysis"><summary>展开复核记录</summary><div id="report"></div></details>
+<details><summary>查看定位数据与局限</summary>
+<div class="scroll"><table><thead><tr><th>样片</th><th>口角处脸宽 / 上颊宽</th><th>半程宽 / 口角处脸宽</th><th>鼻翼点距 / 内眼角间距</th><th>唇高 / 口宽</th><th>虹膜横向位置</th></tr></thead><tbody id="values"></tbody></table></div>
+<p class="small">半程指从嘴角高度到下巴底部的一半。虹膜横向位置以画面左端眼角为起点，取两眼的平均值。各项均为照片上的二维近似比例，会受表情、视角、遮挡和自动定位误差影响。百分数仅表示部位之间的尺寸关系，不能解释为相貌相似度。</p></details>
+<footer>仅在本机读取同目录或相对路径中的图片。对照时只旋转、平移和等比缩放，不校正头部左右转动或俯仰。此页只用于出图后的分析。</footer>
+</main>
+<script>
+const data=__REVIEW_INPUT__;
+const $=id=>document.getElementById(id), ref=data.rows[0], byName=Object.fromEntries(data.rows.map(row=>[row.label,row]));
+const zones=[
+ ["全脸", -1.36,-.94,2.72,2.93,"先看脸侧留白、嘴的位置，再看下巴。发型接近容易影响对长相的判断。"],
+ ["下颌", -1.24,.43,2.48,1.55,"从两侧脸颊向下，找到由缓转急的位置。对照嘴角到颏底的长度、两条斜边和底端的弧度。"],
+ ["眼下", -.96,-.24,1.92,.69,"沿下睫毛向下看。下眼缘的形状、下方的隆起和更下方的沟线要分开判断。"],
+ ["鼻翼", -.55,.32,1.10,.65,"先找鼻孔，再向外看。比较鼻翼的外扩、厚薄和边沟，分开看左右两侧。"],
+ ["抿唇", -.72,.73,1.44,.79,"比较嘴角间距、外露唇红的厚度与唇缝的走向。注意抿紧和自然闭合的区别。"]
+];
+let active=0, mark=false, held=false, all=false;
+const pool=new Map(), slotButtons=[], modeButtons=[];
+document.title=$("title").textContent=data.title;
+$("total").textContent="1 张原照 · "+(data.rows.length-1)+" 张结果";
+$("analysis").hidden=!data.notes;$("report").textContent=data.notes;
+function button(text, action){const b=document.createElement("button");b.textContent=text;b.onclick=action;return b}
+function on(b,state){b.setAttribute("aria-pressed",String(state))}
+zones.forEach(([name],i)=>{const b=button(name,()=>{active=i;render()});modeButtons.push(b);$("modes").insertBefore(b,$("space"))});
+data.groups.forEach((group,i)=>{
+ const row=document.createElement("div");row.className="options";const label=document.createElement("strong");
+ label.textContent=data.groups.length===1?"选择":i===0?"第一组":"第二组";row.append(label);
+ group.forEach(name=>{const b=button(name,()=>{data.current[i]=name;all=false;render()});slotButtons.push(b);row.append(b)});
+ $("pick").append(row)
+});
+for(const row of data.rows){
+ const tr=document.createElement("tr");row.tr=tr;
+ for(const value of [row.label,...row.values.map(n=>(100*n).toFixed(1)+"%")]){
+  const td=document.createElement("td");td.textContent=value;tr.append(td)
+ }
+ $("values").append(tr)
+}
+function picture(row){
+ if(!pool.has(row.label)){
+  const im=new Image();
+  pool.set(row.label,new Promise((resolve,reject)=>{
+   im.onload=()=>{if(im.naturalWidth!==row.size[0]||im.naturalHeight!==row.size[1]) reject(Error("图片尺寸与定位不一致"));else resolve(im)};
+   im.onerror=()=>reject(Error("无法载入图片，请检查文件路径"));im.src=row.uri
+  }))
+ }
+ return pool.get(row.label)
+}
+function stroke(ctx,row,dashed,unit){
+ ctx.save();ctx.lineJoin="round";ctx.lineCap="round";
+ ctx.lineWidth=2.5/unit;ctx.strokeStyle=ctx.fillStyle=dashed?"#ffe783":"#55ffed";
+ ctx.shadowColor="#192621";ctx.shadowBlur=2;
+ if(dashed)ctx.setLineDash([9/unit,6/unit]);
+ const keys=[["jaw","low_l","low_r","seam"],["jaw"],["low_l","low_r"],[],["seam"]][active];
+ for(const line of keys){
+  ctx.beginPath();row.lines[line].forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));ctx.stroke()
+ }
+ if(active===0||active===3){
+  for(const [x,y] of row.lines.wings){ctx.beginPath();ctx.arc(x,y,(dashed?7:4)/unit,0,Math.PI*2);dashed?ctx.stroke():ctx.fill()}
+ }
+ ctx.restore()
+}
+function tile(row){
+ const figure=document.createElement("figure"),cap=document.createElement("figcaption"),
+ tag=document.createElement("strong"),link=document.createElement("a"),canvas=document.createElement("canvas");
+ const shown=held?ref:row, [name,x,y,w,h]=zones[active];
+ tag.textContent=row===ref?"原照":row.label+(held?" · 原照":"");link.textContent="看整图 ↗";link.target="_blank";link.rel="noopener";
+ link.href=shown.uri;cap.append(tag,link);figure.append(cap,canvas);$("grid").append(figure);
+ canvas.setAttribute("aria-label",shown.label+" · "+name);canvas.width=all?800:1120;canvas.height=Math.round(canvas.width*h/w);
+ const unit=canvas.width/w;
+ picture(shown).then(im=>{
+  if(!canvas.isConnected)return;
+  const c=canvas.getContext("2d");c.imageSmoothingQuality="high";c.scale(unit,unit);c.translate(-x,-y);
+  c.save();c.rotate(-shown.angle);c.scale(1/shown.unit,1/shown.unit);c.translate(-shown.center[0],-shown.center[1]);c.drawImage(im,0,0);c.restore();
+  if(mark){if(shown!==ref)stroke(c,shown,false,unit);stroke(c,ref,true,unit)}
+ }).catch(e=>{const note=document.createElement("div");note.className="bad";note.textContent=e.message;canvas.replaceWith(note)})
+}
+function render(){
+ modeButtons.forEach((b,i)=>on(b,i===active));slotButtons.forEach(b=>on(b,data.current.includes(b.textContent)));
+ on($("outlines"),mark);on($("hold"),held);on($("all"),all);$("legend").hidden=!mark;
+ $("all").textContent=all?"返回并排":"展开全部";$("tip").textContent=zones[active][5];
+ const grid=$("grid");grid.replaceChildren();grid.classList.toggle("all",all);
+ grid.style.setProperty("--cols",String(1+data.groups.length));
+ for(const row of data.rows)row.tr.className=row===ref?"ref":data.current.includes(row.label)?"sel":"";
+ (all?data.rows:[ref,...data.current.map(k=>byName[k])]).forEach(tile)
+}
+$("outlines").onclick=()=>{mark=!mark;render()};
+$("all").onclick=()=>{all=!all;render()};
+function toggleHold(state){if(held!==state){held=state;render()}}
+const hold=$("hold");
+hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);toggleHold(true)};
+hold.onpointerup=hold.onpointercancel=hold.onlostpointercapture=hold.onblur=window.onblur=()=>toggleHold(false);
+hold.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();toggleHold(true)}};
+hold.onkeyup=()=>toggleHold(false);
+render()
+</script></body></html>

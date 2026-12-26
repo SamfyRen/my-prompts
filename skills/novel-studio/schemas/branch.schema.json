@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "branch.schema.json",
+  "title": "branch — 分支状态（branches/<id>/state.json）",
+  "type": "object",
+  "required": ["name", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "from": { "type": "string" },
+    "created": { "type": "string" },
+    "base_manifest_count": { "type": "integer", "minimum": 0 },
+    "status": { "type": "string", "enum": ["draft", "ready", "blocked", "merged", "dropped"] },
+    "materialized_at": { "type": "string" },
+    "merged_at": { "type": "string" },
+    "dropped_at": { "type": "string" },
+    "tmp": { "type": "string" },
+    "validate": { "type": "string" },
+    "revision_committed": { "type": "array", "items": { "type": "string" } }
+  }
+}

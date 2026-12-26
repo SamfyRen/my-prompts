@@ -1,0 +1,7 @@
+interface:
+  display_name: "剧本转视频提示词4.4版本"
+  short_description: "按剧本生成并逐镜自检视频提示词，独立按需调用打斗与特效资料库"
+  default_prompt: "使用 $script-to-video-prompts-4-4，按当前剧本与最新修订生成提示词，保留剧情、对白和时长，并按需调用打斗库与特效库完成逐镜自检。"
+
+policy:
+  allow_implicit_invocation: true

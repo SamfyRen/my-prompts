@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "config.schema.json",
+  "title": "config — 项目配置（所有脚本的唯一参数来源）",
+  "type": "object",
+  "required": ["title", "genre", "chapter_words", "word_tolerance", "chapters_per_volume"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "genre": {
+      "type": "string",
+      "enum": ["historical", "romance", "xianxia", "scifi", "urban", "suspense"]
+    },
+    "chapter_words": { "type": "integer", "minimum": 500 },
+    "word_tolerance": { "type": "number", "minimum": 0, "maximum": 0.5 },
+    "chapters_per_volume": { "type": "integer", "minimum": 1 },
+    "metaphor_per_chars": { "type": "integer", "minimum": 100 },
+    "pass_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "created": { "type": "string" },
+    "deepcheck_from": {
+      "type": "string",
+      "description": "从该章起强制 L2 深查（如 c003）；留空表示全部强制，早于该章的旧章豁免"
+    }
+  }
+}

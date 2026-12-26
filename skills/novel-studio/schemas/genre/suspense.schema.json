@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "genre/suspense.schema.json",
+  "title": "suspense — 线索公平性与证据矩阵",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "clues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "fact", "planted_ch", "payoff_ch", "fairness"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^C[0-9]{1,3}$" },
+          "fact": { "type": "string", "minLength": 2 },
+          "planted_ch": { "type": "string", "pattern": "^c[0-9]{3}$" },
+          "payoff_ch": { "type": "string", "pattern": "^c[0-9]{3}$" },
+          "fairness": { "type": "string", "enum": ["fair", "hint", "red_herring"] },
+          "concealed_by": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "suspects": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["motive", "means", "opportunity"],
+        "properties": {
+          "motive": { "type": "string", "minLength": 2 },
+          "means": { "type": "string", "minLength": 2 },
+          "opportunity": { "type": "string", "minLength": 2 },
+          "evidence_for": { "type": "array", "items": { "type": "string" } },
+          "evidence_against": { "type": "array", "items": { "type": "string" } },
+          "alibi": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

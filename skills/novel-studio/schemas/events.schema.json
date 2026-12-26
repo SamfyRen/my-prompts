@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "events.schema.json",
+  "title": "events — L2 事件索引（memory/events.json）",
+  "type": "object",
+  "required": ["events"],
+  "additionalProperties": false,
+  "properties": {
+    "updated_at": { "type": "string" },
+    "events": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["chapter", "type", "summary", "importance", "status", "trace"],
+        "additionalProperties": false,
+        "properties": {
+          "chapter": { "type": "string", "pattern": "^c[0-9]{3}$" },
+          "type": {
+            "type": "string",
+            "enum": ["plot", "character_change", "relationship_change", "reveal",
+                     "item", "death", "institution"]
+          },
+          "participants": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string", "minLength": 3, "maxLength": 80 },
+          "consequences": { "type": "array", "items": { "type": "string" } },
+          "related_threads": { "type": "array", "items": { "type": "string" } },
+          "importance": { "type": "string", "enum": ["high", "mid", "low"] },
+          "status": { "type": "string", "enum": ["active", "superseded", "void"] },
+          "trace": {
+            "type": "object",
+            "required": ["file", "quote"],
+            "additionalProperties": false,
+            "properties": {
+              "file": { "type": "string" },
+              "quote": { "type": "string", "minLength": 4 },
+              "locator": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

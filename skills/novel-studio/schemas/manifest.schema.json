@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "manifest.schema.json",
+  "title": "manifest — 章节提交记录（判断章节是否真正完成的唯一依据）",
+  "type": "object",
+  "required": ["chapters"],
+  "additionalProperties": false,
+  "properties": {
+    "chapters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "words", "lint_errors", "review_score", "commit_at"],
+        "properties": {
+          "file": { "type": "string", "pattern": "^v[0-9]{2}_c[0-9]{3}\\.md$" },
+          "words": { "type": "integer", "minimum": 1 },
+          "lint_errors": { "type": "integer", "minimum": 0 },
+          "lint_warns": { "type": "integer", "minimum": 0 },
+          "review_score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "commit_at": { "type": "string" },
+          "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "revision": { "type": "integer", "minimum": 0 },
+          "volume": { "type": "string", "pattern": "^v[0-9]{2}$" },
+          "status": { "type": "string", "enum": ["final", "draft"] },
+          "review": {
+            "type": "object",
+            "properties": {
+              "scores": { "type": "object" },
+              "total": { "type": "number", "minimum": 0, "maximum": 100 },
+              "l2_answered": { "type": "integer", "minimum": 0, "maximum": 8 }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

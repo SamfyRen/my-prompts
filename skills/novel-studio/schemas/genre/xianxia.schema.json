@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "genre/xianxia.schema.json",
+  "title": "xianxia — 境界与战力状态",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "realms": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["order", "qualitative_change"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1 },
+          "qualitative_change": { "type": "string", "minLength": 2 },
+          "breakthrough_cost": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["realm", "energy", "injuries"],
+        "properties": {
+          "realm": { "type": "string", "minLength": 1 },
+          "energy": { "type": "number", "minimum": 0 },
+          "injuries": { "type": "array", "items": { "type": "string" } },
+          "items": { "type": "array", "items": { "type": "string" } },
+          "cooldown": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

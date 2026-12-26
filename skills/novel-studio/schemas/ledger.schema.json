@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ledger.schema.json",
+  "title": "ledger — 世界事实状态（不含生产进度）",
+  "type": "object",
+  "required": ["meta", "clock", "characters", "items", "locations"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "story_clock"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "genre": { "type": "string" },
+        "story_clock": { "type": "string" },
+        "created": { "type": "string" },
+        "author": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "clock": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chapter", "cumulative_days"],
+        "properties": {
+          "chapter": { "type": "string", "pattern": "^c[0-9]{3}$" },
+          "date_text": { "type": "string" },
+          "elapsed": { "type": "string" },
+          "cumulative_days": { "type": "integer", "minimum": 0 },
+          "location": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "characters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": { "type": "string", "enum": ["alive", "dead", "missing", "captive"] },
+          "location": { "type": "string" },
+          "identity_public": { "type": "string" },
+          "identity_secret": { "type": "array", "items": { "type": "string" } },
+          "knows": { "type": "array", "items": { "type": "string" } },
+          "does_not_know": { "type": "array", "items": { "type": "string" } },
+          "possessions": { "type": "array", "items": { "type": "string" } },
+          "condition": { "type": "array", "items": { "type": "string" } },
+          "dynamic": {
+            "type": "object",
+            "description": "人物动态状态：不能只写情绪名，要能推出下一步行为",
+            "properties": {
+              "physical": { "type": "string" },
+              "psych": { "type": "string" },
+              "belief": { "type": "string" },
+              "trust": { "type": "object" },
+              "plan": { "type": "string" },
+              "resources": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "last_seen": { "type": "string", "pattern": "^c[0-9]{3}$" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "genre_data": {
+      "type": "object",
+      "description": "题材专属数据（factions / clues / suspects / tech / realms / status 等），由 schemas/genre/<genre>.schema.json 校验"
+    },
+    "intel": {
+      "type": "array",
+      "description": "信息传播链：事实真相与人物认知分开记录",
+      "items": {
+        "type": "object",
+        "required": ["fact_id", "fact", "truth"],
+        "properties": {
+          "fact_id": { "type": "string", "pattern": "^F[0-9]{3}$" },
+          "fact": { "type": "string", "minLength": 2 },
+          "truth": { "type": "boolean" },
+          "source": { "type": "string" },
+          "transmitted_by": { "type": "string" },
+          "received_by": { "type": "array", "items": { "type": "string" } },
+          "chapter": { "type": "string", "pattern": "^c[0-9]{3}$" },
+          "reliability": { "type": "string", "enum": ["high", "mid", "low"] },
+          "interpretation": { "type": "string" },
+          "tampered": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["holder"],
+        "properties": {
+          "holder": { "type": "string" },
+          "known_by": { "type": "array", "items": { "type": "string" } },
+          "form": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "locations": {
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    }
+  }
+}

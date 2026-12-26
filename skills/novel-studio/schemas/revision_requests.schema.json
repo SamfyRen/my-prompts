@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "revision_requests.schema.json",
+  "title": "revision_requests — 修订请求（R0–R4）",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": ["level", "requested_at", "source_quote", "status", "affects", "plan"],
+    "additionalProperties": false,
+    "properties": {
+      "level": { "type": "string", "enum": ["R0", "R1", "R2", "R3", "R4"] },
+      "requested_at": { "type": "string", "minLength": 4 },
+      "source_quote": { "type": "string", "minLength": 2 },
+      "intent": { "type": "string" },
+      "status": {
+        "type": "string",
+        "enum": ["proposed", "approved", "rejected", "merged", "superseded"]
+      },
+      "affects": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chapters": { "type": "array", "items": { "type": "string", "pattern": "^c[0-9]{3}$" } },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "threads": { "type": "array", "items": { "type": "string" } },
+          "events": { "type": "array", "items": { "type": "string" } },
+          "relations": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "plan": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "must_change": { "type": "array", "items": { "type": "string" } },
+          "should_change": { "type": "array", "items": { "type": "string" } },
+          "may_keep": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "approved_at": { "type": ["string", "null"] },
+      "merged_at": { "type": ["string", "null"] },
+      "note": { "type": "string" }
+    }
+  }
+}

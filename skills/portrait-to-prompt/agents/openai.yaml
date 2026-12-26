@@ -1,0 +1,4 @@
+interface:
+  display_name: "人物外貌反推"
+  short_description: "从单张人物照片提取面部结构与外貌特征，输出可独立使用的纯文字生图提示词"
+  default_prompt: "用 $portrait-to-prompt 从这张照片提取人物外貌，只给我可独立使用的纯文字提示词。"

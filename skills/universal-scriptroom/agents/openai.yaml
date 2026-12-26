@@ -1,0 +1,6 @@
+interface:
+  display_name: "通用剧本创作"
+  short_description: "讨论剧本、按大纲写作与小说改编，保留自然口语、清晰镜头和独立分段。"
+  default_prompt: "请使用 $universal-scriptroom 执行本次剧本任务；没有具体任务时，先询问我要讨论、按大纲写作还是改编小说。"
+policy:
+  allow_implicit_invocation: true

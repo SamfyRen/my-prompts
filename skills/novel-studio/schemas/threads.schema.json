@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "threads.schema.json",
+  "title": "threads — 伏笔生命周期",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": ["type", "desc", "planted", "plan_reveal", "status"],
+    "properties": {
+      "type": { "type": "string", "enum": ["short", "mid", "long"] },
+      "desc": { "type": "string", "minLength": 2 },
+      "planted": { "type": "string", "pattern": "^c[0-9]{3}$" },
+      "plan_reveal": { "type": "string", "pattern": "^c[0-9]{3}$" },
+      "revealed": { "type": ["string", "null"], "pattern": "^c[0-9]{3}$" },
+      "status": { "type": "string", "enum": ["open", "revealed", "dropped", "overdue"] },
+      "payoff_note": { "type": "string" }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "genre/urban.schema.json",
+  "title": "urban — 职业经济状态与现实约束",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["job", "income"],
+        "properties": {
+          "job": { "type": "string", "minLength": 2 },
+          "income": { "type": "string", "minLength": 1 },
+          "rent": { "type": "string" },
+          "commute": { "type": "string" },
+          "savings": { "type": "string" },
+          "debt": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "desc"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^R[0-9]{1,3}$" },
+          "desc": { "type": "string", "minLength": 2 },
+          "deadline": { "type": "string", "pattern": "^c[0-9]{3}$" },
+          "current_gap": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

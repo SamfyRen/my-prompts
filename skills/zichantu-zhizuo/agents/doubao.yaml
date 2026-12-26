@@ -1,0 +1,7 @@
+interface:
+  display_name: "资产图制作"
+  short_description: "为短剧制作场景、角色卡、道具与高端真人肖像，按需求切换母版并核对交付"
+  default_prompt: "使用 $zichantu-zhizuo，根据我的描述制作短剧资产图。"
+
+policy:
+  allow_implicit_invocation: true

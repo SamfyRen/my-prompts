@@ -1,0 +1,15 @@
+{
+  "title": "回归基线",
+  "genre": "historical",
+  "chapters_per_volume": 3,
+  "chapter_words": 2500,
+  "pass_score": 75,
+  "dead_character": "老卒",
+  "chapters": [
+    { "key": "c001", "file": "v01_c001.md", "headline": "第一章 基线" },
+    { "key": "c002", "file": "v01_c002.md", "headline": "第二章 基线" },
+    { "key": "c003", "file": "v01_c003.md", "headline": "第三章 基线" },
+    { "key": "c004", "file": "v02_c004.md", "headline": "第四章 基线" }
+  ],
+  "note": "只声明结构与章号，正文由 _util.CLEAN 派生，避免正文与脚本口径双份维护"
+}

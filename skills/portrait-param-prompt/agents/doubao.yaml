@@ -1,0 +1,7 @@
+interface:
+  display_name: "人像参数提示词"
+  short_description: "从照片提取面部参数，写出经盲评验证的生图提示词"
+  default_prompt: "使用 $portrait-param-prompt 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true

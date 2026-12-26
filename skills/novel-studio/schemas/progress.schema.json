@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "progress.schema.json",
+  "title": "progress — 生产进度（唯一进度真相）",
+  "type": "object",
+  "required": ["project", "phase", "stage", "current_chapter", "gates", "completed", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string", "enum": ["inception", "development", "production"] },
+    "phase_since": { "type": "string" },
+    "stage": {
+      "type": "string",
+      "enum": ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7"]
+    },
+    "current_chapter": { "type": "string", "pattern": "^c[0-9]{3}$" },
+    "gates": {
+      "type": "object",
+      "required": ["G0", "G1", "G2", "G3"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["state"],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": ["not_started", "in_progress", "awaiting_review", "approved", "revision_required", "blocked"]
+          },
+          "kind": { "type": "string", "enum": ["hard", "soft"] },
+          "note": { "type": "string" },
+          "decided_at": { "type": "string" }
+        }
+      }
+    },
+    "completed": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^c[0-9]{3}$" }
+    },
+    "pending_confirm": { "type": "boolean" },
+    "last_decision": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

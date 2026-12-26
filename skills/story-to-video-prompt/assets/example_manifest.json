@@ -1,0 +1,202 @@
+{
+  "project": {
+    "title": "夜归",
+    "episode": "E01",
+    "scene": "S01",
+    "aspect_ratio": "9:16",
+    "model": "seedance_2.0_fast",
+    "total_duration": 15.0,
+    "language": "zh"
+  },
+  "bible": {
+    "color_temp": "3200K",
+    "characters": [
+      {
+        "id": "C1",
+        "tag": "@image1",
+        "anchor": "34-year-old woman, lean build, shoulder-length dark hair tucked behind the left ear, faint scar above the right brow, grey wool coat over a black knit, steady low breath",
+        "present_in": [
+          "SEG01",
+          "SEG02"
+        ]
+      }
+    ],
+    "location": {
+      "L1": "foreground out-of-focus door frame at frame-left / midground threshold / background corridor receding eight meters to a stairwell with one ceiling lamp, light from right-rear, camera on the shadow side"
+    }
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "change": "从站着等到手指在门框上收紧",
+      "note": "门外是谁，她在等什么"
+    },
+    {
+      "id": "B02",
+      "change": "从面对走廊到退进门内",
+      "note": "她决定了什么"
+    },
+    {
+      "id": "B03",
+      "change": "从站着到背抵门板坐下守光",
+      "note": "她不会开门了"
+    }
+  ],
+  "segments": [
+    {
+      "id": "SEG01",
+      "duration": 9.0,
+      "summary": "她站在门内等一个始终缺席的人，手指收紧，然后退进门内",
+      "prompt": {
+        "scene_context": "Late night inside a narrow rental apartment, a woman stands just inside the threshold facing the corridor, waiting for someone still absent. The corridor runs away from her toward a stairwell lamp.",
+        "active_references": "@image1 — C1: 34-year-old woman, lean build, shoulder-length dark hair tucked behind the left ear, faint scar above the right brow, grey wool coat over a black knit, steady low breath, right palm flat on the door frame. 100% matches the reference.",
+        "location_map": "foreground: out-of-focus door frame edge occupying the left quarter of frame; midground: C1 standing just inside the threshold; background: corridor receding eight meters to a stairwell, one ceiling lamp burning above it. Camera on the shadow side, subject's left. Light enters from right-rear.",
+        "first_frame": "Frame one already holds C1 in the doorway: body square to the corridor, right palm flat on the frame at shoulder height, gaze fixed down the corridor. Camera at eye height.",
+        "format_mode": "Sequence of cuts, cuts only at the specified points, the camera does not cut on its own.",
+        "optics": "CUT 1 — 29° medium close-up, rectilinear prime character, falloff at the frame edges. CUT 2 — 18° close-up. CUT 3 — 47° medium. Focus stays on C1 in every cut.",
+        "camera": "Operator anchored inside the room at eye height 1.2 meters from her, locked off in CUT 1 and CUT 3, an extremely slow 0.3 km/h push in CUT 2.",
+        "action": "CUT 1 — her fingers press harder into the door frame, knuckles blanching, gaze fixed down the corridor. CUT 2 — her breath catches once and she looks toward the stairwell lamp. CUT 3 — she takes half a step back, the door swings inward under her palm and narrows the corridor light into one vertical strip across her face.",
+        "performance": "Muscle-level restraint: jaw held tight, a single swallow, eyes wet with a moving catch-light, breath audible and uneven.",
+        "physics": "Her palm compresses the skin of her hand against the lacquered wood; the door carries its own weight through the swing and settles with a soft hinge click; dust drifts through the light strip.",
+        "lighting": "Single ceiling lamp above the stairwell as the only source, right-rear of subject, 3200K, exposure held two stops under key so the corridor reads as a bright slot and the room stays dim. Haze at 20% depth between camera and subject.",
+        "color_grade": "Cool teal-green shadows against warm skin values, saturation pulled back, highlights rolling off slowly, fine grain heavier in the shadows.",
+        "wardrobe": "Grey wool coat over a black knit, damp across both shoulders, collar turned up, one button missing at the cuff.",
+        "audio": "Low corridor hum, a compressor running two rooms away, her breath. CUT 3 holds only the hinge and the hum.",
+        "style": "Photoreal capture, physically plausible light transport, fine-grained photoreal detail, fine organic grain uneven across the frame, natural skin texture at pore level.",
+        "output_settings": "24 fps real time, anamorphic horizontal falloff at frame edges, constant speed inside a beat.",
+        "positive_locks": "C1 keeps the same grey coat, damp shoulders and scar above the right brow in every cut. The corridor lamp stays right-rear of her. The light strip keeps its frame position as the door closes. ends on: her palm flat on the door, body backlit by the narrow strip, eyes fixed on the light."
+      }
+    },
+    {
+      "id": "SEG02",
+      "duration": 6.0,
+      "summary": "她背抵门板坐下，守着那条光缝，说出唯一一句台词",
+      "prompt": {
+        "scene_context": "Same threshold, same night. She has closed the door on the corridor and now sits down on the floor with her back against the door panel, keeping the narrow light strip in view.",
+        "active_references": "@image1 — C1: 34-year-old woman, lean build, shoulder-length dark hair tucked behind the left ear, faint scar above the right brow, grey wool coat over a black knit, steady low breath. 100% matches the reference.",
+        "location_map": "foreground: door panel filling the right two thirds of frame; midground: C1 sliding down with her back to the panel; background: dim room with a single sofa edge at frame-left. Camera low, on the room side. Light arrives as one vertical strip through the door gap and lands on her left eye.",
+        "first_frame": "Frame one holds C1 already half-lowered against the door, both palms flat on the panel, face turned toward the strip of light.",
+        "format_mode": "CUT 1 then CUT 2, cuts only at the specified points, the camera does not cut on its own.",
+        "optics": "CUT 1 — 29° medium close-up. CUT 2 — 18° close-up held to the end. Falloff at frame edges, focus locked on the left eye and the strip.",
+        "camera": "Operator drops with her from eye height to knee height 0.9 meters away, settling into a locked frame for the final beat.",
+        "action": "CUT 1: she lowers herself down the panel until she is seated on the floor, coat pooling around her, head tipping back against the wood, eyes staying on the light. CUT 2: her lips part and she speaks once toward the door, then her jaw closes and she holds still, one hand resting on her knee.",
+        "performance": "Quiet delivery: eyes glassy with a stable catch-light, throat moving once before the line, mouth barely opening, shoulders dropping on the exhale.",
+        "physics": "The wool coat gathers and holds its folds against the floor; her weight settles the panel a few millimeters; dust continues to drift in the strip.",
+        "lighting": "The single stairwell lamp beyond the door remains the only source, now reduced to one vertical strip, 3200K, exposure placed so the strip reads bright and her face sits at the edge of underexposure. Haze at 20% depth.",
+        "color_grade": "Cool teal-green field against warm skin, low saturation, highlights rolling off slowly, grain visible in the shadows.",
+        "wardrobe": "Grey wool coat over a black knit, damp shoulders, collar turned up, the coat open and spread on the floor.",
+        "audio": "Her voice low and steady, one short line into the door; the corridor hum continues behind it; a single breath after the line, then the hum alone.",
+        "style": "Photoreal capture, physically plausible light transport, fine-grained photoreal detail, fine organic grain, natural skin texture at pore level.",
+        "output_settings": "24 fps real time, anamorphic horizontal falloff at frame edges, constant speed inside a cut.",
+        "positive_locks": "C1 keeps the same grey coat, damp shoulders and scar above the right brow. The light strip stays vertical and lands on her left eye in both cuts. ends on: her seated against the closed door, one hand on her knee, eyes on the narrow strip."
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH01",
+      "segment": "SEG01",
+      "beat": "B01",
+      "start": 0.0,
+      "duration": 2.0,
+      "unit": "MCU",
+      "fov": 29,
+      "camera": "eye height, 1.2m, locked off",
+      "content": "她站在门内，右手平贴门框，目光沿走廊投向楼梯口",
+      "light": "楼梯口顶灯从右后方来，面部半侧受光",
+      "sound": "走廊低频嗡鸣",
+      "continuity": "她在门内、走廊在门外、光从右后",
+      "dialogue": "",
+      "tags": [
+        "@image1"
+      ],
+      "chars": [
+        "C1"
+      ]
+    },
+    {
+      "id": "SH02",
+      "segment": "SEG01",
+      "beat": "B01",
+      "start": 2.0,
+      "duration": 3.0,
+      "unit": "CU",
+      "fov": 18,
+      "camera": "eye height, 0.9m, push 0.3 km/h",
+      "content": "手指在门框上收紧，指节压白，视线不移，一次吞咽",
+      "light": "楼梯口顶灯不变；脸颊侧缘一条窄高光",
+      "sound": "嗡鸣压低，呼吸可闻",
+      "continuity": "同一人、同一门框、光色不变",
+      "dialogue": "",
+      "tags": [
+        "@image1"
+      ],
+      "chars": [
+        "C1"
+      ]
+    },
+    {
+      "id": "SH03",
+      "segment": "SEG01",
+      "beat": "B02",
+      "start": 5.0,
+      "duration": 4.0,
+      "unit": "MS",
+      "fov": 47,
+      "camera": "eye height, 2.5m, locked off",
+      "content": "她后退半步，门在掌下向内转，走廊光被压成一条竖缝落在她脸上",
+      "light": "主光被门板遮挡，只余竖缝",
+      "sound": "门轴轻响，走廊嗡鸣继续",
+      "continuity": "走廊光位置不变，只被遮挡；服装发型不变",
+      "dialogue": "",
+      "tags": [
+        "@image1"
+      ],
+      "chars": [
+        "C1"
+      ]
+    },
+    {
+      "id": "SH04",
+      "segment": "SEG02",
+      "beat": "B03",
+      "start": 0.0,
+      "duration": 2.5,
+      "unit": "MCU",
+      "fov": 29,
+      "camera": "从眼高降到膝高，0.9m，随她下移",
+      "content": "背抵门板缓缓坐下，双掌贴板，脸转向光缝",
+      "light": "竖缝光落在她左眼",
+      "sound": "衣料摩擦，走廊嗡鸣",
+      "continuity": "竖缝位置不变；外套仍湿肩",
+      "dialogue": "",
+      "tags": [
+        "@image1"
+      ],
+      "chars": [
+        "C1"
+      ]
+    },
+    {
+      "id": "SH05",
+      "segment": "SEG02",
+      "beat": "B03",
+      "start": 2.5,
+      "duration": 3.5,
+      "unit": "CU",
+      "fov": 18,
+      "camera": "膝高，0.9m，静态锁定至结束",
+      "content": "她朝门说一句，随后下颌闭合，静住，一只手留在膝上",
+      "light": "竖缝光恒定，面部边缘欠曝",
+      "sound": "台词一句，其后只剩嗡鸣",
+      "continuity": "光条在左眼；手的位置与上一镜一致",
+      "dialogue": "你到底回不回来。",
+      "tags": [
+        "@image1"
+      ],
+      "chars": [
+        "C1"
+      ]
+    }
+  ]
+}

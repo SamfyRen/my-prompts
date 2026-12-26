@@ -1,0 +1,4 @@
+interface:
+  display_name: "人物外貌反推 V2.4 实验版"
+  short_description: "用眼睑、鼻唇与下颌的本地测量结果核对外貌描述，生成纯文字提示词"
+  default_prompt: "用 $portrait-to-prompt-v24 分析这张单人照片，复核五官轮廓并输出纯文字提示词。"
