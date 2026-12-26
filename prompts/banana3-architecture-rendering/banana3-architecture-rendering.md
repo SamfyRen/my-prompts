@@ -39,19 +39,19 @@ updated: 2026-12-26
 
 四组前后对比（每组上为原图，下为生成效果）：
 
-![白模轴测转实景效果图](../../assets/image/banana3-architecture-rendering/02.webp)
+![白模轴测转实景效果图](image/02.webp)
 *图 1：白模轴测 → 实景效果图（红砖 + 白色体块社区建筑，黄昏）*
 
-![原始图纸转渲染可视化](../../assets/image/banana3-architecture-rendering/03.webp)
+![原始图纸转渲染可视化](image/03.webp)
 *图 2：原始图纸 → 渲染可视化（白色退台公共建筑，屋顶光伏板）*
 
-![原始轴测转实景效果图](../../assets/image/banana3-architecture-rendering/04.webp)
+![原始轴测转实景效果图](image/04.webp)
 *图 3：原始轴测 → 实景效果图（红砖退台建筑）*
 
-![ORIGINAL CONCEPT 转 FINAL RENDERING](../../assets/image/banana3-architecture-rendering/05.webp)
+![ORIGINAL CONCEPT 转 FINAL RENDERING](image/05.webp)
 *图 4：ORIGINAL CONCEPT → FINAL RENDERING（单栋建筑人视点透视）*
 
-教程截图（三步操作 + 提示词原文）：[图 0](../../assets/image/banana3-architecture-rendering/01.webp)
+教程截图（三步操作 + 提示词原文）：[图 0](image/01.webp)
 
 ## 提示词来源声明
 

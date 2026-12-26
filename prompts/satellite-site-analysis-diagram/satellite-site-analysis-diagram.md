@@ -41,19 +41,19 @@ updated: 2026-12-26
 
 五组前后对比（每组上为卫星原图，下为生成结果）：
 
-![卫星原图转等高线场地分析图](../../assets/image/satellite-site-analysis-diagram/01.webp)
+![卫星原图转等高线场地分析图](image/01.webp)
 *图 1：卫星原图（红框标出长条场地）→ 黑白灰等高线地形与建筑肌理分析图*
 
-![卫星原图转场地与肌理分析展板](../../assets/image/satellite-site-analysis-diagram/02.webp)
+![卫星原图转场地与肌理分析展板](image/02.webp)
 *图 2：卫星原图（山地村落）→ 场地与肌理分析展板（左列 3 张附图 + 图例 + 指北针 + 比例尺）*
 
-![卫星原图转城市肌理分析展板](../../assets/image/satellite-site-analysis-diagram/03.webp)
+![卫星原图转城市肌理分析展板](image/03.webp)
 *图 3：卫星原图（工业园地块）→ 城市肌理与场地分析展板（figure-ground、路网、蓝绿基础设施附图）*
 
-![卫星原图转滨水村落场地分析图](../../assets/image/satellite-site-analysis-diagram/04.webp)
+![卫星原图转滨水村落场地分析图](image/04.webp)
 *图 4：卫星原图（滨水村落）→ 场地分析图（右侧主图 + 左侧区位、图例与 3 张附图）*
 
-![卫星原图转路网肌理分析图](../../assets/image/satellite-site-analysis-diagram/05.webp)
+![卫星原图转路网肌理分析图](image/05.webp)
 *图 5：卫星原图（沿河地块）→ 路网与建筑肌理分析图（目标场地以低饱和色标注，节点编号 01 / 02）*
 
 ## 提示词来源声明
